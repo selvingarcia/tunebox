@@ -1,0 +1,24 @@
+# dependencies
+node_modules/
+
+# server runtime data (created on first start)
+server_src/data/
+server_src/uploads/
+
+# Android / Gradle
+.gradle/
+build/
+local.properties
+.idea/
+*.iml
+captures/
+.kotlin/
+*.apk
+
+# Electron packages
+dist/
+out/
+
+# OS / misc
+.DS_Store
+*.log

@@ -1,0 +1,17 @@
+{
+  "name": "tunebox-server",
+  "version": "1.0.0",
+  "description": "TuneBox - REST API server for uploading and streaming songs",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "seed": "node seed.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.2",
+    "multer": "^2.0.2"
+  }
+}

@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TuneBox FM</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600;700&family=Press+Start+2P&family=VT323&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="px" data-icon="radio"></span>
+        <div>
+          <div class="brand-name">TUNEBOX</div>
+          <div class="brand-sub">indie radio &middot; est. 1989</div>
+        </div>
+      </div>
+      <nav>
+        <button class="nav-item active" data-view="library"><span class="px" data-icon="radio"></span>Library</button>
+        <button class="nav-item" data-action="upload"><span class="px" data-icon="upload"></span>Upload song</button>
+      </nav>
+
+      <div class="electron-only">
+        <div class="section-title">Desktop</div>
+        <nav>
+          <button class="nav-item" data-action="import-local"><span class="px" data-icon="folder"></span>Import from PC</button>
+          <button class="nav-item" data-view="downloads"><span class="px" data-icon="download"></span>Offline downloads</button>
+          <button class="nav-item" data-view="log"><span class="px" data-icon="log"></span>Activity log</button>
+          <button class="nav-item" data-action="settings"><span class="px" data-icon="gear"></span>Server</button>
+        </nav>
+      </div>
+
+      <div class="section-title">
+        Playlists
+        <button class="icon-btn" id="new-playlist" title="New playlist"><span class="px" data-icon="plus"></span></button>
+      </div>
+      <nav id="playlist-list"></nav>
+    </aside>
+
+    <!-- Main content -->
+    <main class="main">
+      <header class="topbar">
+        <input id="search" type="search" placeholder="Tune in: title, artist or album…">
+        <select id="genre-filter"><option value="">All genres</option></select>
+        <select id="sort">
+          <option value="">Newest</option>
+          <option value="title">Title</option>
+          <option value="artist">Artist</option>
+          <option value="plays">Most played</option>
+        </select>
+      </header>
+
+      <section id="view">
+        <div class="view-header">
+          <div>
+            <div class="on-air"><span class="dot"></span><span id="on-air-text">ON AIR</span></div>
+            <h1 id="view-title">Library</h1>
+            <p id="view-subtitle" class="muted"></p>
+          </div>
+          <div id="view-actions"></div>
+        </div>
+        <div id="view-body"></div>
+      </section>
+    </main>
+
+    <!-- Player: a retro radio -->
+    <footer class="player">
+      <div class="grille" aria-hidden="true"></div>
+
+      <div class="now-playing">
+        <div class="cover" id="np-cover"><span class="px" data-icon="note"></span></div>
+        <div class="lcd">
+          <div class="lcd-top">
+            <span id="lcd-freq">FM --.-</span>
+            <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+            <span id="lcd-mode">STOP</span>
+          </div>
+          <div class="marquee"><span id="np-title">NO SIGNAL</span></div>
+          <div id="np-artist" class="lcd-artist">pick a song</div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <div class="buttons">
+          <button class="key" id="btn-shuffle" title="Shuffle"><span class="px" data-icon="shuffle"></span></button>
+          <button class="key" id="btn-prev" title="Previous"><span class="px" data-icon="prev"></span></button>
+          <button class="key play-btn" id="btn-play" title="Play/Pause"><span class="px" data-icon="play"></span></button>
+          <button class="key" id="btn-next" title="Next"><span class="px" data-icon="next"></span></button>
+          <button class="key" id="btn-repeat" title="Repeat"><span class="px" data-icon="repeat"></span><b class="badge">1</b></button>
+        </div>
+        <div class="progress">
+          <span id="time-current" class="time">0:00</span>
+          <input type="range" id="seek" class="tuner" min="0" max="100" value="0" step="0.1" aria-label="Position">
+          <span id="time-total" class="time">0:00</span>
+        </div>
+      </div>
+
+      <div class="volume">
+        <span class="px" data-icon="volume"></span>
+        <input type="range" id="volume" min="0" max="1" step="0.01" value="0.8" aria-label="Volume">
+      </div>
+
+      <div class="grille" aria-hidden="true"></div>
+    </footer>
+  </div>
+
+  <!-- Upload dialog -->
+  <dialog id="upload-dialog">
+    <form id="upload-form" method="dialog">
+      <h2>Upload song</h2>
+      <label>Audio file *<input type="file" name="file" accept="audio/*,.mp3,.wav,.ogg,.m4a,.flac,.aac" required></label>
+      <label>Title<input name="title" placeholder="The file name is used if left empty"></label>
+      <label>Artist<input name="artist"></label>
+      <label>Album<input name="album"></label>
+      <label>Genre<input name="genre" list="genre-options"></label>
+      <datalist id="genre-options"></datalist>
+      <label>Cover (optional)<input type="file" name="cover" accept="image/*"></label>
+      <div class="progress-bar hidden" id="upload-progress"><div></div></div>
+      <div class="dialog-actions">
+        <button type="button" class="btn" data-close>Cancel</button>
+        <button type="submit" class="btn primary">Upload</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Edit dialog -->
+  <dialog id="edit-dialog">
+    <form id="edit-form" method="dialog">
+      <h2>Edit song</h2>
+      <label>Title *<input name="title" required></label>
+      <label>Artist<input name="artist"></label>
+      <label>Album<input name="album"></label>
+      <label>Genre<input name="genre" list="genre-options"></label>
+      <div class="dialog-actions">
+        <button type="button" class="btn" data-close>Cancel</button>
+        <button type="submit" class="btn primary">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Generic prompt dialog -->
+  <dialog id="prompt-dialog">
+    <form id="prompt-form" method="dialog">
+      <h2 id="prompt-title"></h2>
+      <div id="prompt-body"></div>
+      <div class="dialog-actions">
+        <button type="button" class="btn" data-close>Cancel</button>
+        <button type="submit" class="btn primary">OK</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast"></div>
+  <audio id="audio" preload="metadata"></audio>
+  <script src="app.js"></script>
+</body>
+</html>

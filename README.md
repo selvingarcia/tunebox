@@ -2,7 +2,7 @@
 
 **A self-hosted music library that stays in sync on your browser, your desktop and your phone.**
 
-[![Watch the presentation video](docs/screenshots/video-thumbnail.png)](https://github.com/selvingarcia/tunebox/releases/download/v1.0/tunebox-presentation.mp4)
+[![Watch the presentation video](docs/screenshots/video-thumbnail.png)](https://drive.google.com/file/d/1LSw_QDA6Wm_bvOPtgu0GdF0kK_DgVjfU/view?usp=sharing)
 
 *▶ Click the image to watch the presentation video.*
 

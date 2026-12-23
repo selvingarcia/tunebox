@@ -1,0 +1,12 @@
+<resources>
+    <!-- Same palette as server_src/public/style.css -->
+    <color name="rust">#BE6E46</color>
+    <color name="tea">#CDE7B0</color>
+    <color name="teal">#A3BFA8</color>
+    <color name="slate">#7286A0</color>
+    <color name="slate_dark">#55657B</color>
+    <color name="ebony">#59594A</color>
+    <color name="ebony_dark">#45453A</color>
+    <color name="bg">#33332A</color>
+    <color name="ink">#22221B</color>
+</resources>

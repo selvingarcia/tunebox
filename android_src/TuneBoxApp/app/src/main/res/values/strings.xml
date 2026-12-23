@@ -1,0 +1,38 @@
+<resources>
+    <string name="app_name">TuneBox</string>
+    <string name="on_air">ON AIR</string>
+    <string name="off_air">OFF AIR</string>
+    <string name="search_hint">Title, artist or album…</string>
+    <string name="library">Library</string>
+    <string name="playlists">Playlists</string>
+    <string name="upload">Upload song</string>
+    <string name="new_playlist">New playlist</string>
+    <string name="server">Server</string>
+    <string name="no_signal">NO SIGNAL</string>
+    <string name="pick_song">pick a song</string>
+    <string name="previous">Previous</string>
+    <string name="play_pause">Play or pause</string>
+    <string name="next">Next</string>
+    <string name="more">More options</string>
+    <string name="back">Back</string>
+    <string name="play_all">Play all</string>
+    <string name="rename">Rename</string>
+    <string name="delete">Delete</string>
+    <string name="edit">Edit</string>
+    <string name="add_to_playlist">Add to playlist</string>
+    <string name="remove_from_playlist">Remove from playlist</string>
+    <string name="cancel">Cancel</string>
+    <string name="save">Save</string>
+    <string name="empty_library">Only static around here… upload the first song!</string>
+    <string name="empty_playlists">No playlists… yet</string>
+    <string name="empty_playlist">This playlist is empty.</string>
+    <string name="no_results">No songs match your search.</string>
+    <plurals name="plays">
+        <item quantity="one">%d play</item>
+        <item quantity="other">%d plays</item>
+    </plurals>
+    <plurals name="songs">
+        <item quantity="one">%d song</item>
+        <item quantity="other">%d songs</item>
+    </plurals>
+</resources>

@@ -1,0 +1,19 @@
+<resources>
+    <style name="Theme.TuneBox" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">@color/tea</item>
+        <item name="colorOnPrimary">@color/ink</item>
+        <item name="colorSecondary">@color/rust</item>
+        <item name="colorOnSecondary">@color/ink</item>
+        <item name="colorSurface">@color/ebony_dark</item>
+        <item name="colorOnSurface">@color/tea</item>
+        <item name="colorOnSurfaceVariant">@color/teal</item>
+        <item name="colorSurfaceContainer">@color/ebony</item>
+        <item name="colorSurfaceContainerHigh">@color/ebony</item>
+        <item name="colorOutline">@color/slate</item>
+        <item name="android:windowBackground">@color/bg</item>
+        <item name="android:textColorPrimary">@color/tea</item>
+        <item name="android:textColorSecondary">@color/teal</item>
+        <item name="android:fontFamily">monospace</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+</resources>
